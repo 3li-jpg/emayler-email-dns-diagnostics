@@ -1,5 +1,8 @@
 name: 'Emayler Email DNS Diagnostics'
 description: 'Provider-neutral MX, SPF, DKIM, and DMARC check for any domain in CI.'
+branding:
+  icon: 'mail'
+  color: 'blue'
 inputs:
   domain:
     description: 'Domain to check, for example example.com.'
