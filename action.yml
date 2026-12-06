@@ -1,0 +1,24 @@
+name: 'Emayler Email DNS Diagnostics'
+description: 'Provider-neutral MX, SPF, DKIM, and DMARC check for any domain in CI.'
+inputs:
+  domain:
+    description: 'Domain to check, for example example.com.'
+    required: true
+  dkim-selector:
+    description: 'DKIM selector to check, for example google or selector1. Leave empty to skip the DKIM lookup (reported as unknown, not a failure).'
+    required: false
+    default: ''
+  fail-on-unknown:
+    description: 'Fail the step when any check is unknown, not only when a check fails.'
+    required: false
+    default: 'false'
+outputs:
+  status:
+    description: "Overall result: 'pass' or 'fail'."
+  provider:
+    description: "Detected mail provider name, or 'unknown' when no known provider was detected."
+  report-json:
+    description: 'Full DiagnosticsReport serialized as JSON.'
+runs:
+  using: 'node24'
+  main: 'src/run.mjs'
